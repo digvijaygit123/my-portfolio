@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digvijay Varute — Frontend Developer</title>
+    <meta name="description"
+      content="Digvijay Varute, Frontend Developer — interactive portfolio built as a code editor.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <div class="app ide" id="ide">
+
+      <!-- ===================== TITLE BAR ===================== -->
+      <header class="topbar titlebar">
+        <div class="topbar-dots titlebar__traffic">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <div class="topbar-title titlebar__title">digvijay-varute —
+          portfolio.code-workspace</div>
+        <button class="theme-btn titlebar__theme" id="themeToggle"
+          aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon icon--moon" viewBox="0 0 24 24"><path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24"><circle cx="12"
+              cy="12" r="4" /><path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        </button>
+      </header>
+
+      <div class="app-body ide__body">
+
+        <!-- ===================== ACTIVITY BAR ===================== -->
+        <nav class="side-nav activitybar" aria-label="Primary">
+          <button class="nav-btn activitybar__btn is-active" data-panel="explorer"
+            title="Explorer" aria-label="Explorer">
+            <svg viewBox="0 0 24 24"><path
+                d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3V5z" /><path
+                d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z" /></svg>
+          </button>
+          <button class="nav-btn activitybar__btn" data-panel="search"
+            title="Search skills" aria-label="Search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path
+                d="M21 21l-4.3-4.3" /></svg>
+          </button>
+          <button class="nav-btn activitybar__btn" id="sidebarTerminalBtn"
+            title="Toggle terminal" aria-label="Toggle terminal">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"
+                rx="2" /><path d="M7 9l3 3-3 3M13 15h4" /></svg>
+          </button>
+        </nav>
+
+        <!-- ===================== SIDEBAR: EXPLORER ===================== -->
+        <aside class="side-bar sidebar" id="sidebar" data-view="explorer">
+
+          <div class="side-view sidebar__view" data-view-panel="explorer">
+            <div class="side-heading sidebar__heading">Explorer</div>
+            <div class="tree">
+              <div class="tree__root">PORTFOLIO</div>
+              <ul class="tree__list">
+                <li class="tree__folder is-open">
+                  <span class="tree__folder-label"><svg class="chev"
+                      viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+                    src</span>
+                  <ul class="tree__list tree__list--nested">
+                    <li><button class="tree__file is-active"
+                        data-tab="about"><span
+                          class="fico fico--js">JS</span>about.js</button></li>
+                    <li><button class="tree__file" data-tab="experience"><span
+                          class="fico fico--js">JS</span>experience.js</button></li>
+                    <li><button class="tree__file" data-tab="projects"><span
+                          class="fico fico--js">JS</span>projects.js</button></li>
+                    <li><button class="tree__file" data-tab="skills"><span
+                          class="fico fico--css">#</span>skills.css</button></li>
+                    <li><button class="tree__file" data-tab="contact"><span
+                          class="fico fico--html">&lt;&gt;</span>contact.html</button></li>
+                  </ul>
+                </li>
+                <li class="tree__leaf">
+                  <span
+                    class="tree__folder-label tree__folder-label--file"><span
+                      class="fico fico--md">M</span>README.md</span>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="side-heading sidebar__heading sidebar__heading--secondary">Outline</div>
+            <ul class="outline" id="outlineList"></ul>
+          </div>
+
+          <div class="side-view sidebar__view" data-view-panel="search" hidden>
+            <div class="side-heading sidebar__heading">Search skills</div>
+            <input type="text" class="search__input" id="skillSearch"
+              placeholder="e.g. Shopify, GSAP, lazy load…" autocomplete="off">
+            <div class="search__results" id="skillResults"></div>
+          </div>
+
+        </aside>
+
+        <!-- ===================== EDITOR ===================== -->
+        <main class="editor workbench">
+
+          <div class="tabs tabbar" id="tabbar" role="tablist">
+            <button class="tab is-active" data-tab="about" role="tab"
+              aria-selected="true"><span
+                class="fico fico--js">JS</span>about.js<span
+                class="tab__dot"></span></button>
+            <button class="tab" data-tab="experience" role="tab"
+              aria-selected="false"><span
+                class="fico fico--js">JS</span>experience.js</button>
+            <button class="tab" data-tab="projects" role="tab"
+              aria-selected="false"><span
+                class="fico fico--js">JS</span>projects.js</button>
+            <button class="tab" data-tab="skills" role="tab"
+              aria-selected="false"><span
+                class="fico fico--css">#</span>skills.css</button>
+            <button class="tab" data-tab="contact" role="tab"
+              aria-selected="false"><span
+                class="fico fico--html">&lt;&gt;</span>contact.html</button>
+          </div>
+
+          <div class="editor-scroll editor__scroll" id="editorScroll">
+
+            <!-- ---------- ABOUT.JS ---------- -->
+            <section class="pane is-active" data-pane="about" id="pane-about">
+              <div class="code">
+                <pre class="code__block" id="aboutTyped"></pre>
+              </div>
+              <div class="lang-tags">
+                <span>HTML5</span><span>CSS3</span><span>SASS</span><span>JavaScript</span><span>jQuery</span>
+                <span>Bootstrap 5</span><span>Tailwind
+                  CSS</span><span>GSAP</span>
+                <span>Shopify
+                  Liquid</span><span>WordPress</span><span>Webflow</span><span>Git</span>
+              </div>
+            </section>
+
+            <!-- ---------- EXPERIENCE.JS ---------- -->
+            <section class="pane" data-pane="experience" id="pane-experience">
+              <div class="code">
+                <pre
+                  class="code__block"><span class="c-com">// experience.js — one role, three years, a lot of shipped pixels</span>
+
+<span class="c-kw">const</span> <span class="c-var">experience</span> <span class="c-punc">=</span> <span class="c-punc">[</span>
+  <span class="c-punc">{</span>
+    <span class="c-key">company</span><span class="c-punc">:</span> <span class="c-str">"Everymedia Technologies Pvt. Ltd."</span><span class="c-punc">,</span>
+    <span class="c-key">role</span><span class="c-punc">:</span> <span class="c-str">"Frontend Developer"</span><span class="c-punc">,</span>
+    <span class="c-key">location</span><span class="c-punc">:</span> <span class="c-str">"Mumbai, India"</span><span class="c-punc">,</span>
+    <span class="c-key">duration</span><span class="c-punc">:</span> <span class="c-str">"Aug 2023 – Present"</span><span class="c-punc">,</span>
+    <span class="c-key">stack</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"HTML5"</span><span class="c-punc">,</span> <span class="c-str">"CSS3"</span><span class="c-punc">,</span> <span class="c-str">"JavaScript"</span><span class="c-punc">,</span> <span class="c-str">"Bootstrap"</span><span class="c-punc">,</span> <span class="c-str">"jQuery"</span><span class="c-punc">,</span> <span class="c-str">"GSAP"</span><span class="c-punc">,</span> <span class="c-str">"Shopify Liquid"</span><span class="c-punc">]</span><span class="c-punc">,</span>
+    <span class="c-key">impact</span><span class="c-punc">:</span> <span class="c-punc">[</span>
+      <span class="c-str">"Built & shipped 7+ responsive client and event websites from Adobe XD/Figma to pixel-perfect, cross-browser layouts."</span><span class="c-punc">,</span>
+      <span class="c-str">"Improved load speed up to 30% across projects via image optimization, lazy loading & clean code — lifting performance, accessibility and SEO."</span><span class="c-punc">,</span>
+      <span class="c-str">"Shipped CarFest and London Card Show: ticket-booking APIs, interactive galleries, search filters, registration forms."</span><span class="c-punc">,</span>
+      <span class="c-str">"Built Shopify Liquid storefronts — Swiper.js testimonial sliders, responsive comparison tables, custom YouTube IFrame players with bespoke controls."</span><span class="c-punc">,</span>
+      <span class="c-str">"Built spiritual/organizational site sections using &lt;picture&gt;-based responsive imagery and pattern-based multi-card consistency."</span><span class="c-punc">,</span>
+      <span class="c-str">"Set coding standards for the team; kept client sites like Inox Air Products updated — content, blog, UI."</span>
+    <span class="c-punc">]</span>
+  <span class="c-punc">}</span>
+<span class="c-punc">]</span><span class="c-punc">;</span>
+
+<span class="c-kw">export default</span> <span class="c-var">experience</span><span class="c-punc">;</span></pre>
+              </div>
+            </section>
+
+            <!-- ---------- PROJECTS.JS ---------- -->
+            <section class="pane" data-pane="projects" id="pane-projects">
+
+              <div class="projects__intro">
+                <span class="c-com">// featured — swipeable, because a Shopify
+                  Liquid dev builds sliders</span>
+              </div>
+
+              <div class="slider carousel" id="slider"
+                aria-roledescription="carousel">
+                <div class="swiper" id="sliderWrap">
+                  <div class="swiper-wrapper" id="sliderTrack"></div>
+                  <div class="slider-nav">
+                    <button class="slider-btn slider-btn--prev" id="slidePrev" aria-label="Previous project">&#8249;</button>
+                    <button class="slider-btn slider-btn--next" id="slideNext" aria-label="Next project">&#8250;</button>
+                  </div>
+                  <div class="slider-dots" id="sliderDots"></div>
+                </div>
+              </div>
+
+              <div class="projects__filterbar">
+                <span class="c-com">const visible = projects.filter(p
+                  =&gt;</span>
+                <div class="chips" id="filterChips">
+                  <button class="chip is-active" data-filter="all">all</button>
+                  <button class="chip" data-filter="event">event</button>
+                  <button class="chip"
+                    data-filter="ecommerce">e-commerce</button>
+                  <button class="chip"
+                    data-filter="corporate">corporate</button>
+                  <button class="chip"
+                    data-filter="portfolio">portfolio</button>
+                  <button class="chip" data-filter="content">content</button>
+                </div>
+                <span class="c-com">);</span>
+              </div>
+
+              <div class="project-grid" id="projectGrid"></div>
+            </section>
+
+            <!-- ---------- SKILLS.CSS ---------- -->
+            <section class="pane" data-pane="skills" id="pane-skills">
+              <div class="code">
+                <pre
+                  class="code__block"><span class="c-com">/* skills.css — the stack, written the way it's used */</span>
+
+<span class="c-sel">.languages</span> <span class="c-punc">{</span>
+  <span class="c-prop">core</span><span class="c-punc">:</span> <span class="c-val">HTML5, CSS3, SASS, JavaScript, jQuery</span><span class="c-punc">;</span>
+<span class="c-punc">}</span>
+
+<span class="c-sel">.frameworks,
+.libraries</span> <span class="c-punc">{</span>
+  <span class="c-prop">ui</span><span class="c-punc">:</span> <span class="c-val">Bootstrap 5, Tailwind CSS</span><span class="c-punc">;</span>
+  <span class="c-prop">motion</span><span class="c-punc">:</span> <span class="c-val">GSAP</span><span class="c-punc">;</span>
+<span class="c-punc">}</span>
+
+<span class="c-sel">.platforms</span> <span class="c-punc">{</span>
+  <span class="c-prop">cms</span><span class="c-punc">:</span> <span class="c-val">WordPress, Webflow</span><span class="c-punc">;</span>
+  <span class="c-prop">ecommerce</span><span class="c-punc">:</span> <span class="c-val">Shopify (Liquid)</span><span class="c-punc">;</span>
+<span class="c-punc">}</span>
+
+<span class="c-sel">.performance::optimization</span> <span class="c-punc">{</span>
+  <span class="c-prop">lazy-loading</span><span class="c-punc">:</span> <span class="c-val">true</span><span class="c-punc">;</span>
+  <span class="c-prop">responsive-imagery</span><span class="c-punc">:</span> <span class="c-val">picture, srcset</span><span class="c-punc">;</span>
+  <span class="c-prop">cross-browser</span><span class="c-punc">:</span> <span class="c-val">true</span><span class="c-punc">;</span>
+  <span class="c-prop">result</span><span class="c-punc">:</span> <span class="c-val">up to 30% faster loads</span><span class="c-punc">;</span>
+<span class="c-punc">}</span>
+
+<span class="c-sel">.tools</span> <span class="c-punc">{</span>
+  <span class="c-prop">design</span><span class="c-punc">:</span> <span class="c-val">Photoshop, Adobe XD, Figma</span><span class="c-punc">;</span>
+  <span class="c-prop">vcs</span><span class="c-punc">:</span> <span class="c-val">Git</span><span class="c-punc">;</span>
+<span class="c-punc">}</span></pre>
+              </div>
+
+              <div class="meter-list" id="meterList">
+                <!-- skill meters injected by JS, driven by an IntersectionObserver -->
+              </div>
+            </section>
+
+            <!-- ---------- CONTACT.HTML ---------- -->
+            <section class="pane" data-pane="contact" id="pane-contact">
+              <div class="code contact-code">
+                <pre
+                  class="code__block"><span class="c-punc">&lt;</span><span class="c-tag">contact-card</span><span class="c-punc">&gt;</span>
+  <span class="c-punc">&lt;</span><span class="c-tag">h2</span><span class="c-punc">&gt;</span>Let's build something<span class="c-punc">&lt;/</span><span class="c-tag">h2</span><span class="c-punc">&gt;</span></pre>
+              </div>
+
+              <div class="contact-grid">
+                <div class="contact-info">
+                  <button class="contact-row" id="copyEmail"
+                    title="Click to copy">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" /><path
+                        d="M22 6l-10 7L2 6" /></svg>
+                    <span>digmbervarute2826@gmail.com</span>
+                    <em class="copy-hint">copy</em>
+                  </button>
+                  <button class="contact-row" id="copyPhone"
+                    title="Click to copy">
+                    <svg viewBox="0 0 24 24"><path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z" /></svg>
+                    <span>+91 9372692408</span>
+                    <em class="copy-hint">copy</em>
+                  </button>
+                  <div class="contact-row contact-row--static">
+                    <svg viewBox="0 0 24 24"><path
+                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle
+                        cx="12" cy="10" r="3" /></svg>
+                    <span>Parel, Mumbai, India</span>
+                  </div>
+                  <div class="contact-row contact-row--static">
+                    <svg viewBox="0 0 24 24"><path
+                        d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" /><path
+                        d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                    <span>English &middot; Hindi &middot; Marathi</span>
+                  </div>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                  <label>
+                    <span>Name</span>
+                    <input type="text" id="cf-name" name="name" required
+                      placeholder="Your name">
+                    <em class="field-error" id="err-name"></em>
+                  </label>
+                  <label>
+                    <span>Email</span>
+                    <input type="email" id="cf-email" name="email" required
+                      placeholder="you@company.com">
+                    <em class="field-error" id="err-email"></em>
+                  </label>
+                  <label>
+                    <span>Message</span>
+                    <textarea id="cf-message" name="message" rows="4" required
+                      placeholder="What are you building?"></textarea>
+                    <em class="field-error" id="err-message"></em>
+                  </label>
+                  <button type="submit" class="btn-primary">Send
+                    message</button>
+                  <p class="form-note" id="formNote"></p>
+                </form>
+              </div>
+
+              <div class="code"><pre
+                  class="code__block"><span class="c-punc">&lt;/</span><span class="c-tag">contact-card</span><span class="c-punc">&gt;</span></pre></div>
+            </section>
+
+          </div>
+
+          <!-- status bar -->
+          <div class="status statusbar">
+            <span class="statusbar__item statusbar__item--branch"><svg
+                viewBox="0 0 24 24"><path
+                  d="M6 3v12M18 9a3 3 0 1 0-3-3 3 3 0 0 0 3 3zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9" /></svg>main</span>
+            <span class="statusbar__item">UTF-8</span>
+            <span class="statusbar__item" id="statusLang">JavaScript</span>
+            <span class="statusbar__spacer"></span>
+            <span class="statusbar__item statusbar__item--live"><span
+                class="pulse"></span>open to work</span>
+          </div>
+        </main>
+      </div>
+
+      <!-- ===================== TERMINAL ===================== -->
+      <section class="term terminal" id="terminal" aria-label="Interactive terminal">
+        <div class="terminal__bar">
+          <span class="terminal__title">TERMINAL</span>
+          <span class="terminal__hint">type <b>help</b></span>
+          <button class="terminal__close" id="terminalClose"
+            aria-label="Collapse terminal">&#8213;</button>
+        </div>
+        <div class="terminal__output" id="terminalOutput"></div>
+        <div class="terminal__inputrow">
+          <span class="terminal__prompt">digvijay@portfolio:~$</span>
+          <input type="text" id="terminalInput" class="terminal__input"
+            autocomplete="off" spellcheck="false" aria-label="Terminal input">
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================== PROJECT MODAL ===================== -->
+    <div class="modal-overlay" id="modalOverlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true"
+        aria-labelledby="modalTitle">
+        <button class="modal__close" id="modalClose"
+          aria-label="Close">&times;</button>
+        <div class="modal__head">
+          <span class="modal__badge" id="modalBadge"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__section">
+          <h4>Stack</h4>
+          <div class="modal__tags" id="modalStack"></div>
+        </div>
+        <div class="modal__section">
+          <h4>JS/CSS concepts on display</h4>
+          <div class="modal__tags modal__tags--concept"
+            id="modalConcepts"></div>
+        </div>
+        <a class="modal__link" id="modalLink" href="#" target="_blank"
+          rel="noopener">Visit site &#8594;</a>
+      </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
